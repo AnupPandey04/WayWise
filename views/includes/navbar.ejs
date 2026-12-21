@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main">
   <div class="page-width">
     <a class="navbar-brand" href="/listings">
       <img src="/images/waywise.svg" width="44" height="40" alt="">WayWise
@@ -8,10 +8,14 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="mainMenu">
-      <div class="navbar-nav ms-auto align-items-md-center gap-md-3">
+      <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
         <a class="nav-link" href="/listings"><i class="fa-regular fa-compass"></i> Explore</a>
+        <a class="nav-link" href="<%= wanderWiseUrl %>" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Trip Planner
+          <span class="visually-hidden">Open WanderWise in a new tab</span>
+        </a>
         <a class="nav-link" href="/listings/new"><i class="fa-solid fa-plus"></i> List your stay</a>
-        <div class="vr d-none d-md-block my-2"></div>
+        <div class="vr d-none d-lg-block my-2"></div>
         <% if (currentUser) { %>
           <a class="btn btn-pine" href="/logout">Log out</a>
         <% } else { %>
