@@ -1,15 +1,12 @@
-let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+const taxSwitch = document.getElementById("includeTax");
 
-if (taxSwitch) {
-  taxSwitch.addEventListener("click", () => {
-    let taxInfo = document.getElementsByClassName("tax-info");
-    
-    Array.from(taxInfo).forEach(info => {
-      if (info.style.display !== "inline") {
-        info.style.display = "inline";
-      } else {
-        info.style.display = "none";
-      }
-    });
-  });
+function updatePrices() {
+  for (const price of document.querySelectorAll("[data-price]")) {
+    const base = Number(price.dataset.price);
+    const total = taxSwitch.checked ? base * 1.18 : base;
+    price.textContent = "₹" + total.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  }
 }
+
+taxSwitch.addEventListener("change", updatePrices);
+window.addEventListener("pageshow", updatePrices);

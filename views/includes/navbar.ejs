@@ -1,30 +1,24 @@
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNavAltContent">
-        <div class="collapse navbar-collapse" id="navbarNavAltContent">
-          <div class="navbar-nav">
-            <a class="nav-link" href="/listings">Explore</a>
-          </div>
-          <div class="navbar-nav ms-auto">
-            <form class="d-flex" role="search">
-              <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations"/>
-              <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-            </form>
-          </div>
-          <div class="navbar-nav ms-auto">
-            <a class="nav-link" href="/listings/new">Add your property to WayWise</a>
-            <% if(!currentUser) { %>
-              <a class="nav-link" href="/signup"><b>Sign up</b></a>
-              <a class="nav-link" href="/login"><b>Log in</b></a>
-            <% } %>
-            <% if(currentUser) { %>
-              <a class="nav-link" href="/logout"><b>Log out</b></a>
-            <% } %>
-          </div>
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="page-width">
+    <a class="navbar-brand" href="/listings">
+      <img src="/images/waywise.svg" width="44" height="40" alt="">WayWise
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <div class="navbar-nav ms-auto align-items-md-center gap-md-3">
+        <a class="nav-link" href="/listings"><i class="fa-regular fa-compass"></i> Explore</a>
+        <a class="nav-link" href="/listings/new"><i class="fa-solid fa-plus"></i> List your stay</a>
+        <div class="vr d-none d-md-block my-2"></div>
+        <% if (currentUser) { %>
+          <a class="btn btn-pine" href="/logout">Log out</a>
+        <% } else { %>
+          <a class="nav-link" href="/login">Log in</a>
+          <a class="btn btn-pine" href="/signup">Sign up</a>
+        <% } %>
       </div>
     </div>
-  </nav>
+  </div>
+</nav>

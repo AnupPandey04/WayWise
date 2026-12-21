@@ -1,22 +1,181 @@
-.search-btn{
-    background-color: #fe424d;
-    color: #fff;
-    border-radius: 25px;
-    padding: 0 1rem 0 1rem;
+.hero {
+  padding: clamp(3rem, 5vw, 4.5rem) 5%;
+  border-radius: 1.4rem;
+  color: white;
+  background:
+    linear-gradient(90deg, #062f30e6, #062f30c9 40%, transparent 68%),
+    url("/images/alpine-lake.webp") center / cover var(--pine);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 5vw, 4.75rem);
+  line-height: 1.1;
+}
+
+.hero em {
+  color: #ffcc88;
+}
+
+.hero p {
+  margin: 0.8rem 0 1.8rem;
+  font-size: 1.05rem;
+}
+
+.stay-search {
+  display: flex;
+  align-items: center;
+  max-width: 32rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  gap: 0.8rem;
+  background: white;
+  color: var(--pine);
+  border-radius: 1rem;
+}
+
+.stay-search:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.stay-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.stay-search .btn {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+.stay-search .btn:hover {
+  background: #ffcc87;
+}
+
+.stay-search .btn i, .category-button i {
+  margin-right: 0.35rem;
+}
+
+/* Results and filters */
+.results-bar, .results-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.results-bar {
+  margin: 2.3rem 0 1.4rem;
+}
+
+.results-bar h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.3rem);
+}
+
+.result-count {
+  vertical-align: middle;
+  font: 700 0.9rem "Plus Jakarta Sans", sans-serif;
+  letter-spacing: normal;
+  background: #e4eee9;
+  color: var(--pine);
+  padding: 0.32rem 0.65rem;
+  border-radius: 2rem;
+}
+
+.results-controls {
+  font-size: 0.9rem;
+  font-weight: 500;
+  gap: 1.6rem;
+}
+
+.form-switch .form-check-input, .form-switch label {
+  cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: var(--pine);
+  border-color: var(--pine);
+}
+
+.category-button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #cfd8d4;
+  padding: 0.65rem 1rem;
+}
+
+.category-button:hover, .category-button.show {
+  border-color: var(--pine);
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--pine);
+  max-height: 55vh;
+  overflow: auto;
+}
+
+.dropdown-item {
+  font-size: 0.92rem;
+  padding-block: 0.5rem;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero {
+    background:
+      linear-gradient(90deg, #062f30e6, #062f30bc 55%, transparent 84%),
+      url("/images/alpine-lake.webp") center / cover var(--pine);
   }
 
-  .search-btn:hover{
-    background-color: #fe424d;
-    color: #fff;
+  .hero p, .stay-search {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 2.25rem 1.25rem;
+    background:
+      linear-gradient(#062f30b8, #062f30aa 50%, #062f3022),
+      url("/images/alpine-lake.webp") 78% center / cover var(--pine);
   }
 
-  .search-btn i{
-    display: inline;
-    margin-right: 0.5rem;
+  .hero h1 {
+    font-size: clamp(1.9rem, 9vw, 3rem);
   }
 
-  .search-inp{
-    border-radius: 25px;
-    padding: 0.5rem 3rem 0.5rem 3rem;
-    font-size: 1rem;
+  .hero p {
+    font-size: 0.95rem;
+    max-width: 22rem;
   }
+
+  .stay-search {
+    padding-left: 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .stay-search .btn, .category-button {
+    font-size: 0.82rem;
+    padding-inline: 0.75rem;
+  }
+
+  .results-controls {
+    width: 100%;
+    font-size: 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .results-bar {
+    margin-block: 1.6rem 1rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .results-controls i, .stay-search .btn i {
+    display: none;
+  }
+}

@@ -5,13 +5,26 @@ const { cloudinary } = require('../cloudConfig.js');
 // Configure MapTiler
 maptilerClient.config.apiKey = process.env.MAPTILER_API_KEY;
 
-module.exports.index= async(req,res)=>{
-    const allListings = await Listing.find({})
-    res.render("listings/index.ejs", { allListings });
+// Use the same categories in the search menu and the listing forms.
+const categories = Listing.schema.path("category").enumValues;
+
+module.exports.index = async (req, res) => {
+    const category = req.params.category || "";
+    const search = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 80) : "";
+    const filter = {};
+    if (category) filter.category = category;
+    if (search) {
+        // Treat punctuation in a place name as plain text.
+        const text = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const match = new RegExp(text, "i");
+        filter.$or = [{ title: match }, { location: match }, { country: match }];
+    }
+    const allListings = await Listing.find(filter);
+    res.render("listings/index.ejs", { allListings, categories, category, search });
 };
 
 module.exports.renderNewForm= (req, res) => {
-    res.render("listings/new.ejs");
+    res.render("listings/new.ejs", { categories });
 };
 
 module.exports.showListing= async(req,res)=>{
@@ -86,7 +99,7 @@ module.exports.renderEditForm= async (req, res) => {
 
     let originalImageUrl = listing.image.url;
     originalImageUrl= originalImageUrl.replace('/upload', '/upload/w_250');
-    res.render("listings/edit.ejs", { listing , originalImageUrl });
+    res.render("listings/edit.ejs", { listing, originalImageUrl, categories });
 };
 
 module.exports.updateListing = async (req, res) => {
@@ -157,11 +170,4 @@ module.exports.deleteListing= async (req, res) => {
     console.log("Deleted Listing:", deletedListing);
     req.flash('success', 'Listing Deleted!');
     res.redirect("/listings");
-};
-
-
-module.exports.filterByCategory = async (req, res) => {
-  const { category } = req.params;
-  const allListings = await Listing.find({ category });
-  res.render("listings/index", { allListings, category });
 };

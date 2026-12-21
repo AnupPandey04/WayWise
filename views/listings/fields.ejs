@@ -1,0 +1,45 @@
+<div class="mb-3">
+  <label for="title" class="form-label">Title</label>
+  <input id="title" name="listing[title]" value="<%= listing.title %>" class="form-control" placeholder="Lakeside cabin" required>
+  <div class="invalid-feedback">Give your stay a title.</div>
+</div>
+<div class="mb-3">
+  <label for="description" class="form-label">Description</label>
+  <textarea id="description" name="listing[description]" class="form-control" rows="4" required><%= listing.description %></textarea>
+  <div class="invalid-feedback">Describe your stay.</div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-sm-6">
+    <label for="location" class="form-label">Location</label>
+    <input id="location" name="listing[location]" value="<%= listing.location %>" class="form-control" placeholder="Jalandhar, Punjab" required>
+    <div class="invalid-feedback">Enter a location.</div>
+  </div>
+  <div class="col-sm-6">
+    <label for="country" class="form-label">Country</label>
+    <input id="country" name="listing[country]" value="<%= listing.country %>" class="form-control" placeholder="India" required>
+    <div class="invalid-feedback">Enter a country.</div>
+  </div>
+  <div class="col-sm-6">
+    <label for="price" class="form-label">Price per night (₹)</label>
+    <input id="price" name="listing[price]" value="<%= listing.price %>" type="number" min="0" step="0.01" class="form-control" placeholder="1200" required>
+    <div class="invalid-feedback">Enter a price of zero or more.</div>
+  </div>
+  <div class="col-sm-6">
+    <label for="category" class="form-label">Category</label>
+    <select id="category" name="listing[category]" class="form-select" required>
+      <option value="">Select a category</option>
+      <% for (const name of categories) { %>
+        <option <%= listing.category === name ? "selected" : "" %>><%= name %></option>
+      <% } %>
+    </select>
+    <div class="invalid-feedback">Choose one category.</div>
+  </div>
+</div>
+<div class="mb-4">
+  <% if (listing._id) { %>
+    <img class="current-photo" src="<%= originalImageUrl %>" alt="Current listing photo">
+  <% } %>
+  <label for="image" class="form-label"><%= listing._id ? "Replace photo (optional)" : "Photo" %></label>
+  <input id="image" name="image" type="file" accept="image/*" class="form-control" <%= listing._id ? "" : "required" %>>
+  <div class="invalid-feedback">Choose a photo of your stay.</div>
+</div>

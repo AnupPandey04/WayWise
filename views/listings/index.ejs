@@ -1,98 +1,81 @@
-<% layout("/layouts/boilerplate") %> 
-<body>
-    <div id="filters">
-      <a href="/listings/category/Trending" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-fire"></i></div>
-          <p>Trending</p>
-        </div>
-      </a>
-      <a href="/listings/category/Rooms" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-bed"></i></div>
-          <p>Rooms</p>
-        </div>
-      </a>
-      <a href="/listings/category/Iconic Cities" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-mountain-city"></i></div>
-          <p>Iconic Cities</p>
-        </div>
-      </a>
-      <a href="/listings/category/Mountains" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-mountain"></i></i></div>
-          <p>Mountains</p>
-        </div>
-      </a>
-      <a href="/listings/category/Castles" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-brands fa-fort-awesome"></i></div>
-          <p>Castles</p>
-        </div>
-      </a>
-      <a href="/listings/category/Amazing Pools" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-person-swimming"></i></div>
-          <p>Amazing Pools</p>
-        </div>
-      </a>
-      <a href="/listings/category/Camping" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-campground"></i></div>
-          <p>Camping</p>
-        </div>
-      </a>
-      <a href="/listings/category/Farms" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-cow"></i></div>
-          <p>Farms</p>
-        </div>
-      </a>
-      <a href="/listings/category/Arctic" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-snowflake"></i></div>
-          <p>Arctic</p>
-        </div>
-      </a>
-      <a href="/listings/category/Domes" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-igloo"></i></div>
-          <p>Domes</p>
-        </div>
-      </a>
-      <a href="/listings/category/Boats" class="text-decoration-none text-dark">
-        <div class="filter">
-          <div><i class="fa-solid fa-ship"></i></div>
-          <p>Boats</p>
-        </div>
-      </a>
-      <div class="tax-toggle">
-        <div class="form-check-reverse form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" />
-          <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
-        </div>
+<% layout("/layouts/boilerplate") %>
+
+<section class="hero">
+  <h1>Find your <em>escape.</em></h1>
+  <p>Discover unique stays, from city lofts to mountain cabins.</p>
+  <form class="stay-search" role="search" method="GET">
+    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+    <input type="search" name="q" value="<%= search %>" maxlength="80"
+           placeholder="Where to?" aria-label="Search destinations or stays">
+    <button class="btn" type="submit">
+      <i class="fa-solid fa-magnifying-glass"></i> Search
+    </button>
+  </form>
+</section>
+
+<% const query = search ? "?q=" + encodeURIComponent(search) : ""; %>
+<div class="results-bar">
+  <h2>
+    <%= search ? "Search results" : "Explore stays" %>
+    <span class="result-count"><%= allListings.length %></span>
+  </h2>
+  <div class="results-controls">
+    <div class="form-check form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="includeTax">
+      <label class="form-check-label" for="includeTax">Include 18% GST</label>
+    </div>
+    <div class="dropdown">
+      <button class="btn category-button dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="fa-solid fa-sliders"></i> <%= category || "All categories" %>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item <%= !category ? 'active' : '' %>" href="/listings<%= query %>">All categories</a>
+        <% for (const name of categories) { %>
+          <a class="dropdown-item <%= name === category ? 'active' : '' %>"
+             href="/listings/category/<%= encodeURIComponent(name) %><%= query %>"><%= name %></a>
+        <% } %>
       </div>
     </div>
-    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1 mt-3">
-        <% for(let listing of allListings) { %>
-            <a href="/listings/<%= listing._id %>" class="listing-link">
-            <div class="card col listing-card">
-                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem">
-                <div class="card-img-overlay"></div>
+  </div>
+</div>
 
-                <div class="card-body">
-                  <p class="card-text">
-                    <b><%= listing.title %></b><br>
-                    &#8377 <%= listing.price.toLocaleString("en-IN") %> / night
-                    <i class="tax-info"> &nbsp; &nbsp;+18% GST</i>
-                </p>
-                </div>
-              </div>
-            </a>
-            <% } %>
-    </div>
-</body>
-<script>
-  
-</script>
+<% if (search) { %>
+  <p class="text-break">
+    Results for “<%= search %>”
+    <a class="ms-2" href="<%= category ? '/listings/category/' + encodeURIComponent(category) : '/listings' %>">Clear search</a>
+  </p>
+<% } %>
+
+<% if (!allListings.length) { %>
+  <div class="panel text-center">
+    <h3>No stays found</h3>
+    <p>Try another destination or category.</p>
+    <a class="btn btn-pine" href="/listings">View all stays</a>
+  </div>
+<% } %>
+
+<div class="stay-grid">
+  <% for (const listing of allListings) { %>
+    <a class="stay-card" href="/listings/<%= listing._id %>">
+      <div class="stay-photo">
+        <img src="<%= listing.image.url %>" loading="lazy" alt="<%= listing.title %>">
+        <% if (listing.category) { %>
+          <span class="category-tag"><%= listing.category %></span>
+        <% } %>
+      </div>
+      <div class="stay-info">
+        <h3><%= listing.title %></h3>
+        <p class="location"><i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %></p>
+        <div class="d-flex justify-content-between align-items-center">
+          <% if (listing.price != null) { %>
+            <span><strong class="price" data-price="<%= listing.price %>">₹<%= listing.price.toLocaleString("en-IN") %></strong> / night</span>
+          <% } else { %>
+            <span>Price unavailable</span>
+          <% } %>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </div>
+      </div>
+    </a>
+  <% } %>
+</div>
+<script src="/js/filter.js"></script>

@@ -1,99 +1,87 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-    <script>
-        const mapApi='<%=process.env.MAPTILER_API_KEY%>';
-        window.coordinates="<%- JSON.stringify(listing.geometry.coordinates) %>";
-        const listingTitle="<%- listing.title %>";
-    </script>
-    <div class="row mt-3">
-        <div class="col-8 offset-3">
-            <h3><%=listing.title%></h3>
-        </div>
-    <div class="card col-6 offset-3 show-card listing-card">
-        <img src="<%=listing.image.url%>" class="card-img-top show-img" alt="listing_image">
-        <div class="card-body">
-        <p class="card-text">Owned by <i> <%= listing.owner.username %> </i></p>
+<% const path = "/listings/" + listing._id; %>
 
-        <p class="card-text"> <%=listing.description%> </p>
-        <p class="card-text"> <% if (listing.price != null) { %>
-                &#8377 <%= listing.price.toLocaleString("en-IN") %> / night
-              <% } else { %>
-                <span>Price not available</span>
-              <% } %> </p>  
-        <p class="card-text"> <%=listing.location%> <br /> </p>
-        <p class="card-text"> <%=listing.country%> </p>
-    </div>
-    </div>
-    
-    <br />
-    </div>
-    <% if (currentUser && listing.owner._id.equals(currentUser._id)) { %>
-    <div class="btns">
-        <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit</a>
-        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-            <button class="btn btn-dark col-25 offset-5">Delete</button>
-        </form>
-    </div>
-    <% } %> 
-    <div class="col-8 offset-3 mb-3">
-        <% if(currentUser) { %>
-        <hr />
-        <h4>Leave a Review</h4>
-        <form action="/listings/<%=listing._id%>/reviews" method="POST" novalidate class="needs-validation">
-            <div class="mb-3 mt-3">
-            <label for="rating" class="form-label">Rating</label>
-            <fieldset class="starability-slot">
-                <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="1" checked aria-label="No rating." />
-                <input type="radio" id="first-rate1" name="rating" value="1" />
-                <label for="first-rate1" title="Terrible">1 star</label>
-                <input type="radio" id="first-rate2" name="rating" value="2" />
-                <label for="first-rate2" title="Not good">2 stars</label>
-                <input type="radio" id="first-rate3" name="rating" value="3" />
-                <label for="first-rate3" title="Average">3 stars</label>
-                <input type="radio" id="first-rate4" name="rating" value="4" />
-                <label for="first-rate4" title="Very good">4 stars</label>
-                <input type="radio" id="first-rate5" name="rating" value="5" />
-                <label for="first-rate5" title="Amazing">5 stars</label>
-            </fieldset> 
-            </div>
-            <div class="mb-3 mt-3">
-                <label for="comment" class="form-label">Comments</label>
-                <textarea name="comment" id="comment" cols="30" rows="5" class="form-control" required></textarea>
-                <div class="invalid-feedback">Please add some comments for review</div>
-            </div>
-            <button class="btn btn-outline-dark">Submit</button>
-        </form>
-        <hr />
+<a class="d-inline-block mb-4 text-decoration-none" href="/listings">
+  <i class="fa-solid fa-arrow-left me-2"></i> All stays
+</a>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <img class="detail-photo" src="<%= listing.image.url %>" alt="<%= listing.title %>">
+  </div>
+  <div class="col-lg-5">
+    <section class="panel h-100">
+      <% if (listing.category) { %>
+        <span class="category-tag mb-3"><%= listing.category %></span>
+      <% } %>
+      <h1><%= listing.title %></h1>
+      <p class="location"><i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %></p>
+      <p><%= listing.description %></p>
+      <% if (listing.owner) { %>
+        <p>Hosted by <strong><%= listing.owner.username %></strong></p>
+      <% } %>
+      <div class="border-top pt-3">
+        <% if (listing.price != null) { %>
+          <strong class="fs-4">₹<%= listing.price.toLocaleString("en-IN") %></strong> / night
+        <% } else { %>
+          Price unavailable
         <% } %>
-
-        <% if(listing.reviews.length > 0) { %>
-        <div class="row">
-            <p><b>All Reviews</b></p>
-            <% for(review of listing.reviews) { %>
-                <div class="card col-5 ms-3 mb-3">
-                    <div class="card-body">
-                        <h5 class="card-title">@<%=review.author.username%></h5>
-                        <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
-                        <p class="card-text"><%=review.comment%></p>
-                    </div>
-                    <% if (currentUser && review.author._id.equals(currentUser._id)) { %>
-                        <form action="/listings/<%= listing._id %>/reviews/<%=review._id%>?_method=DELETE" method="POST">
-                            <button class="btn btn-sm btn-dark">Delete Review</button>
-                        </form>
-                    <% } %>
-                </div>
-            <% } %>
+      </div>
+      <% if (currentUser && listing.owner && listing.owner._id.equals(currentUser._id)) { %>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="<%= path %>/edit" class="btn btn-pine">Edit stay</a>
+          <form method="POST" action="<%= path %>?_method=DELETE">
+            <button class="btn btn-outline-danger">Delete stay</button>
+          </form>
         </div>
+      <% } %>
+    </section>
+  </div>
+</div>
+
+<div class="row g-4 mt-3">
+  <section class="col-lg-6">
+    <h2 class="mb-3">Guest reviews (<%= listing.reviews.length %>)</h2>
+    <% if (currentUser) { %>
+      <form action="<%= path %>/reviews" method="POST" class="panel p-4 needs-validation" novalidate>
+        <p class="form-label">Your rating</p>
+        <fieldset class="starability-slot" aria-label="Your rating">
+          <% for (let stars = 1; stars <= 5; stars++) { %>
+            <input type="radio" id="rate-<%= stars %>" name="rating" value="<%= stars %>" required>
+            <label for="rate-<%= stars %>"><%= stars %> out of 5 stars</label>
+          <% } %>
+        </fieldset>
+        <div class="invalid-feedback">Select a star rating.</div>
+        <label for="comment" class="form-label mt-3">Your review</label>
+        <textarea name="comment" id="comment" rows="3" class="form-control" required></textarea>
+        <div class="invalid-feedback">Write a review before submitting.</div>
+        <button class="btn btn-pine mt-3">Post review</button>
+      </form>
+    <% } else { %>
+      <p><a href="/login">Log in</a> to leave a review.</p>
+    <% } %>
+
+    <% for (const review of listing.reviews) { %>
+      <article class="border-top mt-4 pt-3">
+        <strong>@<%= review.author ? review.author.username : "Guest" %></strong>
+        <p class="starability-result my-2" data-rating="<%= review.rating %>"><%= review.rating %> out of 5 stars</p>
+        <p><%= review.comment %></p>
+        <% if (currentUser && review.author && review.author._id.equals(currentUser._id)) { %>
+          <form action="<%= path %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+            <button class="btn btn-outline-danger">Delete review</button>
+          </form>
         <% } %>
-    </div>
-    <div class="col-8 offset-3 mb-5">
-        <h3>Where you'll be</h3>
-        <div id="map"></div>
-    </div>
-</body>
+      </article>
+    <% } %>
+  </section>
 
-<!-- MapTiler SDK v3 -->
-<script src="https://cdn.maptiler.com/maptiler-sdk-js/v3.8.0/maptiler-sdk.umd.min.js"></script>
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v3.8.0/maptiler-sdk.css" rel="stylesheet" />
-
-<script src="/js/map.js"></script>
+  <% if (listing.geometry?.coordinates?.length === 2) { %>
+    <section class="col-lg-6">
+      <h2 class="mb-3">Location</h2>
+      <div id="map" data-key="<%= process.env.MAPTILER_API_KEY %>" data-title="<%= listing.title %>"
+           data-coordinates="<%= JSON.stringify(listing.geometry.coordinates) %>"></div>
+    </section>
+    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v3.8.0/maptiler-sdk.css" rel="stylesheet">
+    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v3.8.0/maptiler-sdk.umd.min.js"></script>
+    <script src="/js/map.js"></script>
+  <% } %>
+</div>
