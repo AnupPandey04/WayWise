@@ -1,331 +1,133 @@
-<p align="center">
-  <img src="./public/images/waywise-logo.png" alt="WayWise Logo" width="180"/>
-</p>
-
-<h1 align="center">🌍 WayWise – Discover Smart Listings</h1>
+<h1 align="center">WayWise</h1>
 
 <p align="center">
-  <b>Smart listings for smarter travelers.</b><br>
-  Explore unique stays, rentals, and experiences across the globe with <b>WayWise</b> — a modern Airbnb-inspired web app built with <b>Node.js</b>, <b>Express</b>, <b>MongoDB Atlas</b>, <b>Cloudinary</b>, and <b>MapTiler</b>.
+  Compare nightly rates, explore stays and start a WanderWise itinerary from any listing.
 </p>
 
 <p align="center">
-  <a href="https://waywise.onrender.com" target="_blank">
-    <img src="https://img.shields.io/badge/Live%20Demo-WayWise-blue?style=for-the-badge&logo=google-chrome&logoColor=white" />
-  </a>
-  <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white" />
-  <img src="https://img.shields.io/badge/MapTiler-00AEEF?style=for-the-badge&logo=mapbox&logoColor=white" />
-  <img src="https://img.shields.io/badge/Passport.js-34E27A?style=for-the-badge&logo=passport&logoColor=white" />
-  <img src="https://img.shields.io/badge/Render-Deployed-success?style=for-the-badge&logo=render&logoColor=white" />
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="License: MIT" />
-  </a>
+  <a href="https://waywise.onrender.com/listings"><img src="https://img.shields.io/badge/Explore_stays-10574F?style=for-the-badge" alt="Explore stays on WayWise"></a>
+  <a href="https://wanderwise-ai-chatbot.onrender.com/?destination=Calangute%2C%20Goa%2C%20India"><img src="https://img.shields.io/badge/Plan_a_Goa_trip-FFBD65?style=for-the-badge" alt="Open an editable Goa itinerary prompt in WanderWise"></a>
 </p>
 
----
+[![Illustration of a lakeside cabin at sunset, from the WayWise homepage](public/images/alpine-lake.webp)](https://waywise.onrender.com/listings)
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,js,bootstrap,cloudflare,github,vscode" alt="Tech Stack Icons" />
+  <a href="#try-it-in-goa">Try it in Goa</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#code-guide">Code guide</a> ·
+  <a href="#load-testing">Load testing</a>
 </p>
 
----
+## Try it in Goa
 
-## 🚀 Live Demo  
-🌐 **Live Website:** [https://waywise.onrender.com](https://waywise.onrender.com)
+1. [Search for Goa](https://waywise.onrender.com/listings?q=Goa). Turn on **Include 18% GST** to see a ₹4,500 nightly rate change to ₹5,310.
+2. Open [Beachfront Paradise in Goa](https://waywise.onrender.com/listings/690838fae2adfd0293150e16) to see the property, map and guest reviews.
+3. Choose **Plan with AI**. [WanderWise](https://github.com/AnupPandey04/WanderWise-AI---chatbot) opens in a new tab with **3 days** selected and an editable draft.
 
----
+> Plan a trip to Calangute, Goa, India. Include nearby attractions, local food and estimated costs.
 
-## 🧠 About the Project
+Change the duration, travelers or budget, then choose **Plan trip** to send the request. For a blank plan, use **AI Trip Planner** in the WayWise navigation bar.
 
-**WayWise** is a full-stack travel listings platform that allows users to discover, add, and review properties worldwide.
+### How the two apps connect
 
-With a modern UI and powerful backend, it provides:
-- 🏠 Seamless property creation and management  
-- 🗺️ Real-time map locations using MapTiler  
-- ☁️ Cloud-based image uploads via Cloudinary  
-- 🔐 Secure user authentication with Passport.js  
-- ⭐ User reviews and ratings  
-- 🧭 Intuitive filtering and search  
+WayWise passes the listing’s location and country in a single `destination` query parameter. WanderWise reads it in the browser and fills in its form. Opening the link makes no AI request. The apps run independently, and WayWise needs no Gemini API key.
 
-Inspired by **Airbnb**, built for learners and developers to understand **real-world full-stack architecture**.
+## What you can do
 
----
+- **Browse stays** by title, location or country. Combine a search with any of 11 categories, including Mountains, Farms and Amazing Pools.
+- **List a property** with a photo, description, location and nightly price in rupees. Only the owner can edit or delete it.
+- **Review a stay** after signing in. Leave a comment, rate it from 1 to 5 stars or delete a review you wrote.
 
-## 🏗️ Tech Stack
+The app does not process reservations or payments.
 
-| Category | Technologies |
-|-----------|---------------|
-| **Frontend** | EJS, Bootstrap 5, Vanilla JS, Font Awesome |
-| **Backend** | Node.js, Express.js |
-| **Database** | MongoDB Atlas (Mongoose ODM) |
-| **Authentication** | Passport.js (Local Strategy) |
-| **File Uploads** | Cloudinary + Multer |
-| **Maps & Geocoding** | MapTiler SDK & API |
-| **Validation** | JOI Schema Validation |
-| **Deployment** | Render (Server) + MongoDB Atlas (Database) |
+## Tech stack
 
----
+| Area | Tools |
+| --- | --- |
+| Interface | ![EJS](https://img.shields.io/badge/EJS-6B8E23?style=flat-square&logo=ejs&logoColor=white) ![Bootstrap 5](https://img.shields.io/badge/Bootstrap_5-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-313131?style=flat-square&logo=javascript) |
+| Server | ![Node.js](https://img.shields.io/badge/Node.js-357A38?style=flat-square&logo=nodedotjs&logoColor=white) ![Express 5](https://img.shields.io/badge/Express_5-222222?style=flat-square&logo=express&logoColor=white) ![Joi](https://img.shields.io/badge/Joi-205783?style=flat-square) |
+| Data | ![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-00684A?style=flat-square&logo=mongodb&logoColor=white) ![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=flat-square&logo=mongoose&logoColor=white) |
+| Authentication | ![Passport.js](https://img.shields.io/badge/Passport.js-202124?style=flat-square&logo=passport&logoColor=34E27A) ![express-session](https://img.shields.io/badge/express--session-444444?style=flat-square) ![connect-mongo](https://img.shields.io/badge/connect--mongo-00684A?style=flat-square) |
+| Images and maps | ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white) ![Multer](https://img.shields.io/badge/Multer-343A40?style=flat-square) ![MapTiler](https://img.shields.io/badge/MapTiler-007C91?style=flat-square) |
+| Hosting and testing | ![Render](https://img.shields.io/badge/Render-161E27?style=flat-square&logo=render&logoColor=white) ![k6](https://img.shields.io/badge/k6-6746C3?style=flat-square&logo=k6&logoColor=white) |
 
-## 🌟 Key Features
+## Run locally
 
-### 🏡 Listings
-- Add, view, edit, and delete property listings  
-- Upload images directly to **Cloudinary**
-- Categorize listings (Rooms, Mountains, Castles, etc.)
-- Automatically geocode and map locations using **MapTiler**
+Use Node.js **22.12.0** as specified in [package.json](package.json), npm and a running MongoDB instance. Cloudinary handles photo uploads. MapTiler converts place names to coordinates and displays the map.
 
-### ⭐ Reviews
-- Authenticated users can create and delete reviews  
-- Star ratings styled with **Starability CSS**
-
-### 👥 Authentication
-- Secure signup/login using **Passport Local**
-- Flash messages for real-time feedback
-- Redirects to the original page after login
-
-### 🗺️ Interactive Maps
-- Integrated **MapTiler SDK**
-- Dynamic map rendering with popups and markers
-
-### 💾 Sessions
-- Sessions stored in **MongoDB** via `connect-mongo`
-- `httpOnly` secure cookies
-
-### 🎨 Responsive UI
-- Built using **Bootstrap 5** and **Plus Jakarta Sans**
-- Category icons, filters, and modern cards layout
-
----
-
-## 🧰 Project Structure
+### 1. Install dependencies
 
 ```bash
-WayWise/
-│
-├── app.js                     # Main Express App Entry
-├── cloudConfig.js             # Cloudinary Configuration
-├── middleware.js              # Custom Middleware (Auth, Validation)
-├── schema.js                  # JOI Validation Schemas
-│
-├── models/                    # Mongoose Schemas
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── routes/                    # Express Routers
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── controllers/               # MVC Controllers
-│   ├── listings.js
-│   ├── reviews.js
-│   └── users.js
-│
-├── public/
-│   ├── css/
-│   │   ├── style.css
-│   │   ├── rating.css
-│   │   └── search.css
-│   ├── js/
-│   │   ├── script.js
-│   │   ├── filter.js
-│   │   └── map.js
-│   ├── images/
-│   │   └── waywise-logo.png
-│   └── screenshots/           # Project Screenshots
-│       ├── home.png
-│       ├── listing1.png       # Listing details
-│       ├── listing2.png       # Review section
-│       ├── listing3.png       # Map section
-│       └── signup.png         # Signup page
-│
-├── utils/                     # Helper Utilities
-│   ├── ExpressError.js
-│   └── wrapAsync.js
-│
-├── views/                     # EJS Templates
-│   ├── layouts/
-│   │   └── boilerplate.ejs
-│   ├── includes/
-│   │   ├── navbar.ejs
-│   │   ├── footer.ejs
-│   │   └── flash.ejs
-│   ├── listings/
-│   │   ├── index.ejs
-│   │   ├── show.ejs
-│   │   ├── edit.ejs
-│   │   └── new.ejs
-│   ├── users/
-│   │   ├── login.ejs
-│   │   └── signup.ejs
-│   └── error.ejs
-│
-├── .env                       # Environment Variables
-├── package.json
-└── README.md
-```
-
----
-
-## ⚙️ Environment Variables
-
-Create a `.env` file in your project root and add:
-
-```bash
-ATLASDB_URL=<your_mongodb_atlas_connection_string>
-SECRET=<any_random_secret>
-CLOUD_NAME=<your_cloudinary_name>
-CLOUD_API_KEY=<your_cloudinary_api_key>
-CLOUD_API_SECRET=<your_cloudinary_api_secret>
-MAPTILER_API_KEY=<your_maptiler_api_key>
-NODE_ENV=development
-```
-
----
-
-## 🧩 Installation & Setup
-
-### 1️⃣ Clone this repository
-```bash
-git clone https://github.com/<your-username>/WayWise.git
+git clone https://github.com/AnupPandey04/WayWise.git
 cd WayWise
+npm ci
 ```
 
-### 2️⃣ Install dependencies
-```bash
-npm install
+### 2. Configure the environment
+
+Create a file named `.env` next to [app.js](app.js). Replace the placeholder values with your own credentials. For MongoDB Atlas, replace the local connection string with your Atlas URI.
+
+```dotenv
+ATLASDB_URL=mongodb://127.0.0.1:27017/waywise
+SECRET=your_random_session_secret
+CLOUD_NAME=your_cloudinary_cloud_name
+CLOUD_API_KEY=your_cloudinary_api_key
+CLOUD_API_SECRET=your_cloudinary_api_secret
+MAPTILER_API_KEY=your_maptiler_key
 ```
 
-### 3️⃣ Configure environment variables
-Add the `.env` file (as shown above).
+Keep `.env` out of Git. The browser uses the MapTiler key to display maps, so use a key intended for your web app.
 
-### 4️⃣ Start the server
+### 3. Start WayWise
+
 ```bash
 node app.js
 ```
 
-App runs on → [http://localhost:3000](http://localhost:3000)
+Open [localhost:3000/listings](http://localhost:3000/listings). A new database starts empty. Sign up, choose **List your stay**, upload a JPG or PNG and enter a location such as `Calangute, Goa`. After publishing, search for `Goa` and open your listing to check the map and planner link.
 
----
+### Deploy on Render
 
-## ☁️ Deployment
+Use `npm ci` as the build command and `node app.js` as the start command. Set `NODE_ENV=production` and supply the variables above in the service environment. Use a database reachable from Render, such as MongoDB Atlas.
 
-WayWise is deployed using:
+## Code guide
 
-- 🌐 **Render:** Node.js Hosting  
-- 🗄️ **MongoDB Atlas:** Cloud Database  
-- ☁️ **Cloudinary:** Image Storage  
-- 🗺️ **MapTiler:** Geocoding and Map Rendering  
+Follow a search for `Goa` through the code.
 
-You can easily deploy your own copy using **Render** or **Railway** by linking your GitHub repo and setting up your `.env` variables.
+1. The [listings router](routes/listing.js) receives `GET /listings?q=Goa` and calls the [controller](controllers/listings.js). It matches the title, location or country, ignoring case.
+2. The [EJS template](views/listings/index.ejs) renders the matching stays. It requests 840 × 480 thumbnails from Cloudinary so the grid can load smaller images while the detail page keeps the original photo.
+3. [filter.js](public/js/filter.js) recalculates the displayed prices in the browser when the GST switch changes. The stored price stays the same.
 
----
+| To explore | Start here |
+| --- | --- |
+| Listing fields and categories | [Mongoose model](models/listing.js) · [Shared create and edit form](views/listings/fields.ejs) |
+| Login, ownership and review permissions | [User routes](routes/user.js) · [Middleware](middleware.js) |
+| Property photos and map markers | [Cloudinary storage](cloudConfig.js) · [Map script](public/js/map.js) |
+| Ratings and comments | [Review routes](routes/review.js) · [Review controller](controllers/reviews.js) |
+| Trip planning | [Property link](views/listings/show.ejs) · [WanderWise draft logic](https://github.com/AnupPandey04/WanderWise-AI---chatbot/blob/main/public/js/script.js) |
 
-## 📊 Performance Testing
+## Load testing
 
-WayWise was benchmarked locally using **k6** to evaluate application stability under concurrent load.
-
-### Load Test Configuration
-
-- **Tool:** k6
-- **Virtual Users (VUs):** 100
-- **Duration:** 30 seconds
-- **Target Endpoint:** `/listings`
-
-### Results
-
-| Metric | Value |
-|--------|------:|
-| Concurrent Users | 100 |
-| Total HTTP Requests | 1,676 |
-| Failed Requests | 0 |
-| Average Response Time | 843.41 ms |
-| Median Response Time | 763.40 ms |
-| P95 Latency | 1.68 s |
-| Throughput | 53.18 requests/sec |
-
-The benchmark confirmed stable application behavior under concurrent access with **zero request failures** while serving dynamic server-rendered pages backed by MongoDB Atlas.
-
-### Running the Load Test
+With WayWise running locally and k6 installed, run the [load test](tests/loadtest.js) in another terminal.
 
 ```bash
 k6 run tests/loadtest.js
 ```
 
-The load testing script is available in:
+The script runs 100 virtual users for 30 seconds. Each user requests `GET /listings` and waits one second before repeating.
 
-```text
-tests/loadtest.js
-```
+| Metric | Previously recorded local run |
+| --- | ---: |
+| HTTP requests | 1,676 |
+| Failed requests | 0 |
+| Average response time | 843.41 ms |
+| Median response time | 763.40 ms |
+| 95th percentile response time | 1.68 s |
+| Throughput | 53.18 requests/s |
 
-> **Future Improvements**
->
-> Planned optimizations include server-side pagination, indexed search, and database query optimization to further reduce latency and improve throughput under higher concurrent workloads.
-
----
-
-## 📸 Screenshots
-
-### 🏠 Home Page
-<p align="center">
-  <img src="./public/screenshots/home.png" width="700" alt="WayWise Home Page"/>
-</p>
+These figures predate the UI redesign and cover the listings HTML response only. The test excludes browser rendering, photo downloads, map tiles and AI requests.
 
 ---
 
-### 🗺️ Listing Details Page
-<p align="center">
-  <img src="./public/screenshots/listing1.png" width="700" alt="WayWise Listing Details"/>
-</p>
-
-### ⭐ Review Section
-<p align="center">
-  <img src="./public/screenshots/listing2.png" width="700" alt="WayWise Review Section"/>
-</p>
-
-### 🗾 Map Section
-<p align="center">
-  <img src="./public/screenshots/listing3.png" width="700" alt="WayWise Map Section"/>
-</p>
-
----
-
-### 📝 User Signup Page
-<p align="center">
-  <img src="./public/screenshots/signup.png" width="700" alt="WayWise Signup Page"/>
-</p>
-
-
----
-
-## 🧑‍💻 Author
-
-**👤 Anup Pandey**  
-💼 [LinkedIn](https://www.linkedin.com/in/anup-pandey-/)  
-📸 [Instagram](https://www.instagram.com/ansh.__pvt__/)  
-🌍 [Live Project](https://waywise.onrender.com)
-
----
-
-## 🪪 License
-
-This project is licensed under the **MIT License**.  
-See the [LICENSE](./LICENSE) file for details.
-
----
-
-## ⭐ Support
-
-If you liked this project, please give it a ⭐ on GitHub!  
-It helps others discover it and keeps the project growing.
-
----
-
-<p align="center">
-  Made with ❤️ by <b>Anup Pandey</b> using Node.js, Express, and MongoDB.
-</p>
-
+Built by **Anup Pandey** · [GitHub](https://github.com/AnupPandey04) · [LinkedIn](https://www.linkedin.com/in/anup-pandey-/) · [MIT License](LICENSE)
