@@ -58,7 +58,9 @@
   <% for (const listing of allListings) { %>
     <a class="stay-card" href="/listings/<%= listing._id %>">
       <div class="stay-photo">
-        <img src="<%= listing.image.url %>" loading="lazy" alt="<%= listing.title %>">
+        <%# Ask Cloudinary for a card-sized photo. Other image URLs stay the same. %>
+        <% const photo = listing.image?.url?.replace("/image/upload/", "/image/upload/c_fill,w_840,h_480,q_auto,f_auto/"); %>
+        <img src="<%= photo %>" loading="lazy" alt="<%= listing.title %>">
         <% if (listing.category) { %>
           <span class="category-tag"><%= listing.category %></span>
         <% } %>
